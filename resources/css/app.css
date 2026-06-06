@@ -1,0 +1,291 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+:root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #18202f;
+    --muted: #6d7588;
+    --line: #d9dfeb;
+    --brand: #1f6feb;
+    --brand-dark: #1659bc;
+    --ok-bg: #e6f8eb;
+    --ok: #1f7a3f;
+    --error-bg: #fdecea;
+    --error: #b23c3c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.page-shell {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.site-header,
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    padding: 20px;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 8px;
+    color: #fff;
+    background: var(--brand);
+    font-size: 13px;
+}
+
+main {
+    padding: 22px 20px 30px;
+}
+
+.hero {
+    margin-bottom: 16px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(130deg, #fff, #eef4ff);
+}
+
+.hero h1 {
+    margin: 8px 0 12px;
+    font-size: clamp(26px, 4vw, 38px);
+}
+
+.hero p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.eyebrow {
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.card {
+    margin-bottom: 16px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+}
+
+.card h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+}
+
+.card h3 {
+    margin: 6px 0 14px;
+    font-size: 17px;
+}
+
+.form-stack {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 10px;
+    color: #fff;
+    background: var(--brand);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+button:hover {
+    background: var(--brand-dark);
+}
+
+.business-block {
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.business-block:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.schedule-form {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.schedule-header {
+    margin-bottom: 10px;
+}
+
+.schedule-header span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.week-grid {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.day-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 120px 120px;
+    gap: 8px;
+    align-items: center;
+}
+
+.checkbox {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.checkbox input {
+    width: auto;
+}
+
+.slots-filter {
+    display: grid;
+    grid-template-columns: 1fr 200px auto;
+    gap: 10px;
+    align-items: end;
+}
+
+.slots-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.slot {
+    padding: 6px 10px;
+    border: 1px solid #b8c9ef;
+    border-radius: 999px;
+    background: #edf3ff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.alert {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.alert p {
+    margin: 0;
+}
+
+.alert.success {
+    color: var(--ok);
+    background: var(--ok-bg);
+}
+
+.alert.error {
+    color: var(--error);
+    background: var(--error-bg);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .day-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .day-row .checkbox {
+        grid-column: 1 / -1;
+    }
+
+    .slots-filter {
+        grid-template-columns: 1fr;
+    }
+}

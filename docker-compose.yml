@@ -1,0 +1,26 @@
+name: booking
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./:/var/www/html
+      - ./storage/logs/nginx:/var/log/nginx
+      # Конфиг nginx с хоста — правки применяются без пересборки образа (reload nginx)
+      - ./docker/nginx.conf:/etc/nginx/conf.d/localhost.conf
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.booking.rule=Host(`site.local`)
+      - traefik.http.routers.booking.entrypoints=web
+      - traefik.http.services.booking.loadbalancer.server.port=80
+    networks:
+      - traefik_default
+
+networks:
+  traefik_default:
+    external: true
