@@ -8,6 +8,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Src\Modules\Appointment\DTO\CreateAppointmentDTO;
 use Src\Modules\Appointment\DTO\UpdateAppointmentDTO;
+use Src\Modules\Appointment\Domain\Services\AppointmentPolicy;
+use Src\Modules\Appointment\Domain\ValueObjects\AppointmentSlot;
 use Src\Modules\Appointment\Jobs\RebuildAppointmentAnalyticsJob;
 use Src\Modules\Appointment\Repositories\AppointmentRepositoryInterface;
 
@@ -15,13 +17,16 @@ class AppointmentService
 {
     private const CACHE_TTL_MINUTES = 30;
 
-    public function __construct(private readonly AppointmentRepositoryInterface $repository)
-    {
+    public function __construct(
+        private readonly AppointmentRepositoryInterface $repository,
+        private readonly AppointmentPolicy $policy,
+    ) {
     }
 
     public function create(CreateAppointmentDTO $dto): Appointment
     {
-        $this->assertSlotAvailable($dto->specialistId, $dto->appointmentDate, $dto->appointmentTime);
+        $slot = AppointmentSlot::fromStrings($dto->appointmentDate, $dto->appointmentTime);
+        $this->assertSlotAvailable($dto->specialistId, $slot);
 
         $appointment = $this->repository->create($dto);
         $this->forgetCaches($appointment->id);
@@ -44,8 +49,9 @@ class AppointmentService
 
         $specialistId = $dto->specialistId ?? $appointment->specialist_id;
         $date = $dto->appointmentDate ?? $appointment->appointment_date->format('Y-m-d');
-        $time = $dto->appointmentTime ?? substr($appointment->appointment_time, 0, 5);
-        $this->assertSlotAvailable($specialistId, $date, $time, $appointment->id);
+        $time = $dto->appointmentTime ?? substr((string) $appointment->appointment_time, 0, 5);
+        $slot = AppointmentSlot::fromStrings($date, $time);
+        $this->assertSlotAvailable($specialistId, $slot, $appointment->id);
 
         $updated = $this->repository->update($appointment, $dto);
         $this->forgetCaches($updated->id);
@@ -92,20 +98,18 @@ class AppointmentService
         return $paginator;
     }
 
-    private function assertSlotAvailable(int $specialistId, string $date, string $time, ?int $ignoreId = null): void
+    private function assertSlotAvailable(int $specialistId, AppointmentSlot $slot, ?int $ignoreId = null): void
     {
         $query = Appointment::query()
             ->where('specialist_id', $specialistId)
-            ->where('appointment_date', $date)
-            ->where('appointment_time', $time);
+            ->where('appointment_date', $slot->date())
+            ->where('appointment_time', $slot->time());
 
         if ($ignoreId !== null) {
             $query->where('id', '!=', $ignoreId);
         }
 
-        if ($query->exists()) {
-            throw new \RuntimeException('Appointment slot is already occupied.');
-        }
+        $this->policy->assertSlotAvailable($query->exists(), $slot);
     }
 
     private function rememberAppointment(int $id): ?Appointment

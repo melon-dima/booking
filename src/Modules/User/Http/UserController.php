@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Src\Modules\Shared\Domain\Exceptions\DomainRuleViolation;
 use Src\Modules\User\Actions\CreateUserAction;
 use Src\Modules\User\Actions\DeleteUserAction;
 use Src\Modules\User\Actions\GetUserAction;
@@ -36,14 +37,23 @@ class UserController extends Controller
 
     public function store(Request $request, CreateUserAction $action): JsonResponse
     {
-        $user = $action->execute($request->all());
+        try {
+            $user = $action->execute($request->all());
+        } catch (DomainRuleViolation $exception) {
+            return response()->json(['message' => $exception->getMessage()], 422);
+        }
 
         return response()->json($user, 201);
     }
 
     public function update(Request $request, int $id, UpdateUserAction $action): JsonResponse
     {
-        $user = $action->execute($id, $request->all());
+        try {
+            $user = $action->execute($id, $request->all());
+        } catch (DomainRuleViolation $exception) {
+            return response()->json(['message' => $exception->getMessage()], 422);
+        }
+
         if (!$user) {
             return response()->json(['message' => 'User not found'], 404);
         }

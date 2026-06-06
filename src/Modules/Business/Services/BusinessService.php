@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Src\Modules\Business\DTO\CreateBusinessDTO;
 use Src\Modules\Business\DTO\UpdateBusinessDTO;
+use Src\Modules\Business\Domain\ValueObjects\BusinessPhone;
 use Src\Modules\Business\Jobs\RebuildBusinessAnalyticsJob;
 use Src\Modules\Business\Repositories\BusinessRepositoryInterface;
 
@@ -21,6 +22,8 @@ class BusinessService
 
     public function create(CreateBusinessDTO $dto): Business
     {
+        BusinessPhone::fromString($dto->phone);
+
         $business = $this->repository->create($dto);
         $this->forgetCaches($business->id);
         RebuildBusinessAnalyticsJob::dispatch($business->id);
@@ -38,6 +41,10 @@ class BusinessService
         $business = $this->repository->findById($id);
         if (!$business) {
             return null;
+        }
+
+        if ($dto->phone !== null) {
+            BusinessPhone::fromString($dto->phone);
         }
 
         $updated = $this->repository->update($business, $dto);

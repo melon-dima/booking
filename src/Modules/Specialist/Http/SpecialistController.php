@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Src\Modules\Shared\Domain\Exceptions\DomainRuleViolation;
 use Src\Modules\Specialist\Actions\SpecialistAction;
 
 class SpecialistController extends Controller
@@ -30,12 +31,21 @@ class SpecialistController extends Controller
 
     public function store(Request $request, SpecialistAction $action): JsonResponse
     {
-        return response()->json($action->create($request->all()), 201);
+        try {
+            return response()->json($action->create($request->all()), 201);
+        } catch (DomainRuleViolation $exception) {
+            return response()->json(['message' => $exception->getMessage()], 422);
+        }
     }
 
     public function update(Request $request, int $id, SpecialistAction $action): JsonResponse
     {
-        $specialist = $action->update($id, $request->all());
+        try {
+            $specialist = $action->update($id, $request->all());
+        } catch (DomainRuleViolation $exception) {
+            return response()->json(['message' => $exception->getMessage()], 422);
+        }
+
         if (!$specialist) {
             return response()->json(['message' => 'Specialist not found'], 404);
         }

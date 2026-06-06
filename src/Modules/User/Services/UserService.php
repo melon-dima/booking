@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Src\Modules\User\DTO\CreateUserDTO;
 use Src\Modules\User\DTO\UpdateUserDTO;
+use Src\Modules\User\Domain\ValueObjects\UserEmail;
 use Src\Modules\User\Jobs\RebuildUserAnalyticsJob;
 use Src\Modules\User\Repositories\UserRepositoryInterface;
 
@@ -21,6 +22,8 @@ class UserService
 
     public function create(CreateUserDTO $dto): User
     {
+        UserEmail::fromString($dto->email);
+
         $user = $this->users->create($dto);
         $this->forgetUserCaches($user->id);
 
@@ -39,6 +42,10 @@ class UserService
         $user = $this->users->findById($id);
         if (!$user) {
             return null;
+        }
+
+        if ($dto->email !== null) {
+            UserEmail::fromString($dto->email);
         }
 
         $updated = $this->users->update($user, $dto);

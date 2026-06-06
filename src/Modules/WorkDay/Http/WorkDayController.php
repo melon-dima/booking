@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Src\Modules\Shared\Domain\Exceptions\DomainRuleViolation;
 use Src\Modules\WorkDay\Actions\WorkDayAction;
 
 class WorkDayController extends Controller
@@ -32,7 +33,7 @@ class WorkDayController extends Controller
     {
         try {
             return response()->json($action->create($request->all()), 201);
-        } catch (\InvalidArgumentException $exception) {
+        } catch (DomainRuleViolation $exception) {
             return response()->json(['message' => $exception->getMessage()], 422);
         }
     }
@@ -41,7 +42,7 @@ class WorkDayController extends Controller
     {
         try {
             $workDay = $action->update($id, $request->all());
-        } catch (\InvalidArgumentException $exception) {
+        } catch (DomainRuleViolation $exception) {
             return response()->json(['message' => $exception->getMessage()], 422);
         }
 

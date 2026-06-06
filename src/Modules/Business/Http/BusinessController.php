@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Src\Modules\Business\Actions\BusinessAction;
+use Src\Modules\Shared\Domain\Exceptions\DomainRuleViolation;
 
 class BusinessController extends Controller
 {
@@ -30,12 +31,21 @@ class BusinessController extends Controller
 
     public function store(Request $request, BusinessAction $action): JsonResponse
     {
-        return response()->json($action->create($request->all()), 201);
+        try {
+            return response()->json($action->create($request->all()), 201);
+        } catch (DomainRuleViolation $exception) {
+            return response()->json(['message' => $exception->getMessage()], 422);
+        }
     }
 
     public function update(Request $request, int $id, BusinessAction $action): JsonResponse
     {
-        $business = $action->update($id, $request->all());
+        try {
+            $business = $action->update($id, $request->all());
+        } catch (DomainRuleViolation $exception) {
+            return response()->json(['message' => $exception->getMessage()], 422);
+        }
+
         if (!$business) {
             return response()->json(['message' => 'Business not found'], 404);
         }

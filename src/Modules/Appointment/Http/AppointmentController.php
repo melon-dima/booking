@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Src\Modules\Appointment\Actions\AppointmentAction;
+use Src\Modules\Shared\Domain\Exceptions\DomainRuleViolation;
 
 class AppointmentController extends Controller
 {
@@ -32,7 +33,7 @@ class AppointmentController extends Controller
     {
         try {
             return response()->json($action->create($request->all()), 201);
-        } catch (\RuntimeException $exception) {
+        } catch (DomainRuleViolation $exception) {
             return response()->json(['message' => $exception->getMessage()], 422);
         }
     }
@@ -41,7 +42,7 @@ class AppointmentController extends Controller
     {
         try {
             $appointment = $action->update($id, $request->all());
-        } catch (\RuntimeException $exception) {
+        } catch (DomainRuleViolation $exception) {
             return response()->json(['message' => $exception->getMessage()], 422);
         }
 

@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Src\Modules\Specialist\DTO\CreateSpecialistDTO;
 use Src\Modules\Specialist\DTO\UpdateSpecialistDTO;
+use Src\Modules\Specialist\Domain\ValueObjects\AppointmentInterval;
 use Src\Modules\Specialist\Jobs\RebuildSpecialistAnalyticsJob;
 use Src\Modules\Specialist\Repositories\SpecialistRepositoryInterface;
 
@@ -21,6 +22,8 @@ class SpecialistService
 
     public function create(CreateSpecialistDTO $dto): Specialist
     {
+        AppointmentInterval::fromMinutes($dto->appointmentIntervalMinutes);
+
         $specialist = $this->repository->create($dto);
         $this->forgetCaches($specialist->id);
         RebuildSpecialistAnalyticsJob::dispatch($specialist->id);
@@ -38,6 +41,10 @@ class SpecialistService
         $specialist = $this->repository->findById($id);
         if (!$specialist) {
             return null;
+        }
+
+        if ($dto->appointmentIntervalMinutes !== null) {
+            AppointmentInterval::fromMinutes($dto->appointmentIntervalMinutes);
         }
 
         $updated = $this->repository->update($specialist, $dto);

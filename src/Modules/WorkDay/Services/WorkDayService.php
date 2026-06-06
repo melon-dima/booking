@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Src\Modules\WorkDay\DTO\CreateWorkDayDTO;
 use Src\Modules\WorkDay\DTO\UpdateWorkDayDTO;
+use Src\Modules\WorkDay\Domain\ValueObjects\WorkPeriod;
 use Src\Modules\WorkDay\Jobs\RebuildWorkDayAnalyticsJob;
 use Src\Modules\WorkDay\Repositories\WorkDayRepositoryInterface;
 
@@ -21,9 +22,7 @@ class WorkDayService
 
     public function create(CreateWorkDayDTO $dto): WorkDay
     {
-        if ($dto->endTime <= $dto->startTime) {
-            throw new \InvalidArgumentException('End time must be after start time.');
-        }
+        WorkPeriod::fromStrings($dto->startTime, $dto->endTime);
 
         $workDay = $this->repository->create($dto);
         $this->forgetCaches($workDay->id);
@@ -44,11 +43,9 @@ class WorkDayService
             return null;
         }
 
-        $startTime = $dto->startTime ?? $workDay->start_time;
-        $endTime = $dto->endTime ?? $workDay->end_time;
-        if ($endTime <= $startTime) {
-            throw new \InvalidArgumentException('End time must be after start time.');
-        }
+        $startTime = $dto->startTime ?? substr((string) $workDay->start_time, 0, 5);
+        $endTime = $dto->endTime ?? substr((string) $workDay->end_time, 0, 5);
+        WorkPeriod::fromStrings($startTime, $endTime);
 
         $updated = $this->repository->update($workDay, $dto);
         $this->forgetCaches($updated->id);
