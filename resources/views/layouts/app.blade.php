@@ -14,6 +14,19 @@
                 <span class="brand-mark" aria-hidden="true">BK</span>
                 <span>Booking System</span>
             </a>
+
+            <div class="header-actions">
+                @auth
+                    <span class="muted">Привет, {{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="header-btn">Выйти</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="header-link">Войти</a>
+                    <a href="{{ route('register') }}" class="header-link">Регистрация</a>
+                @endauth
+            </div>
         </header>
 
         <main>

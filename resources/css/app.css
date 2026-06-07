@@ -47,6 +47,27 @@ footer {
     border-bottom: 1px solid var(--line);
 }
 
+.header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-link {
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.header-link:hover {
+    text-decoration: underline;
+}
+
+.header-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
 footer {
     border-top: 1px solid var(--line);
     color: var(--muted);
@@ -270,6 +291,15 @@ button:hover {
 
 .muted {
     color: var(--muted);
+}
+
+.auth-card {
+    width: min(520px, 100%);
+    margin-inline: auto;
+}
+
+.auth-help {
+    margin: 10px 0 0;
 }
 
 @media (max-width: 900px) {
