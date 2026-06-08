@@ -32,9 +32,12 @@ COPY docker/nginx.conf /etc/nginx/conf.d/localhost.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/crontab /etc/cron.d/my_cron_job
 COPY docker/10-cron.conf /etc/rsyslog.d/10-cron.conf
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 RUN chmod 0644 /etc/cron.d/my_cron_job \
     && sed -i 's/\r$//' /etc/cron.d/my_cron_job \
+    && sed -i 's/\r$//' /usr/local/bin/entrypoint.sh \
+    && chmod +x /usr/local/bin/entrypoint.sh \
     && touch /var/log/syslog \
     && chmod 644 /var/log/syslog \
     && touch /var/log/cron.log /var/log/cron-test.log \
@@ -45,4 +48,5 @@ RUN chmod -R 755 /var/www/html
 
 WORKDIR /var/www/html
 
-CMD /usr/bin/supervisord
+#CMD /usr/bin/supervisord
+CMD ["/usr/local/bin/entrypoint.sh"]
