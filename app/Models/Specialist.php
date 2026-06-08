@@ -25,6 +25,11 @@ class Specialist extends Model
         return $this->hasMany(WorkDay::class);
     }
 
+    public function scheduleProfiles(): HasMany
+    {
+        return $this->hasMany(ScheduleProfile::class);
+    }
+
     public function appointments(): HasMany
     {
         return $this->hasMany(Appointment::class);

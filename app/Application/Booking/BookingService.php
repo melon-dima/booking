@@ -92,7 +92,7 @@ class BookingService
     public function availableSlotsForDate(Specialist $specialist, CarbonImmutable $date): array
     {
         $weekDay = ((int) $date->format('N')) - 1;
-        $workDay = $this->workDayRepository->forSpecialistByWeekDay($specialist->id, $weekDay);
+        $workDay = $this->workDayRepository->forSpecialistByWeekDay($specialist->id, $weekDay, $date);
 
         if (!$workDay) {
             return [];

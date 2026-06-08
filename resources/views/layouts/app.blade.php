@@ -17,6 +17,12 @@
 
             <div class="header-actions">
                 @auth
+                    <nav class="top-nav" aria-label="Основная навигация">
+                        <a href="{{ route('booking.index') }}" class="header-link">Главная</a>
+                        <a href="{{ route('businesses.index') }}" class="header-link">Организации</a>
+                        <a href="{{ route('specialists.index') }}" class="header-link">Сотрудники</a>
+                        <a href="{{ route('schedules.index') }}" class="header-link">Графики</a>
+                    </nav>
                     <span class="muted">Привет, {{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

@@ -1,7 +1,10 @@
 <?php
 
-use App\Http\Controllers\BookingController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\SpecialistController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/booking');
@@ -14,10 +17,11 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::middleware('auth')->group(function (): void {
-    Route::get('/booking', [BookingController::class, 'index'])->name('booking.index');
-    Route::post('/businesses', [BookingController::class, 'registerBusiness'])->name('businesses.store');
-    Route::post('/specialists', [BookingController::class, 'addSpecialist'])->name('specialists.store');
-    Route::post('/specialists/{specialist}/schedule', [BookingController::class, 'saveSchedule'])->name('specialists.schedule.store');
-    Route::post('/appointments', [BookingController::class, 'bookAppointment'])->name('appointments.store');
+    Route::get('/booking', [DashboardController::class, 'index'])->name('booking.index');
+    Route::resource('businesses', BusinessController::class)->except(['show']);
+    Route::resource('specialists', SpecialistController::class)->except(['show']);
+    Route::get('/schedules', [ScheduleController::class, 'index'])->name('schedules.index');
+    Route::get('/specialists/{specialist}/schedules/create', [ScheduleController::class, 'create'])->name('schedules.create');
+    Route::post('/specialists/{specialist}/schedules', [ScheduleController::class, 'store'])->name('schedules.store');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

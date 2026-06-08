@@ -23,6 +23,7 @@
 
 body {
     margin: 0;
+    min-height: 100dvh;
     background: var(--bg);
     color: var(--ink);
     font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -31,7 +32,7 @@ body {
 .page-shell {
     width: min(1100px, 100%);
     margin: 0 auto;
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
 }
@@ -55,6 +56,12 @@ footer {
     gap: 10px;
 }
 
+.top-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .header-link {
     color: var(--brand);
     text-decoration: none;
@@ -70,10 +77,19 @@ footer {
     font-size: 13px;
 }
 
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
 footer {
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 13px;
+    margin-top: auto;
 }
 
 .brand {
@@ -296,6 +312,52 @@ button:hover {
     color: var(--muted);
 }
 
+.list-table {
+    display: grid;
+    gap: 10px;
+}
+
+.list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+}
+
+.list-row:first-child {
+    border-top: 0;
+}
+
+.row-meta,
+.row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.danger-btn {
+    background: #d43a3a;
+}
+
+.danger-btn:hover {
+    background: #b92f2f;
+}
+
+.schedule-history {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.history-days {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+}
+
 .auth-card {
     width: min(520px, 100%);
     margin-inline: auto;
@@ -319,6 +381,21 @@ button:hover {
     }
 
     .slots-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .top-nav,
+    .row-actions,
+    .row-meta {
+        flex-wrap: wrap;
+    }
+
+    .list-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .history-days {
         grid-template-columns: 1fr;
     }
 }
